@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>奥田翔平 公式サイト</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #7a00df;
+      --purple-dark: #5c00a8;
+      --purple-light: #f3e8ff;
+      --text: #1a1a1a;
+      --muted: #666;
+      --border: #e0e0e0;
+      --bg: #fafafa;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Meiryo', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ======== HEADER ======== */
+    .site-header {
+      background: var(--white);
+      border-bottom: 3px solid var(--purple);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 1.5rem; height: 64px;
+    }
+    .site-logo {
+      font-size: 1.5rem; font-weight: 900;
+      color: var(--purple); letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .site-logo .logo-badge {
+      background: var(--purple); color: #fff;
+      font-size: 0.65rem; padding: 0.15rem 0.5rem;
+      border-radius: 3px; font-weight: 700; letter-spacing: 0.05em;
+      vertical-align: middle;
+    }
+    .header-nav { display: flex; gap: 0; }
+    .header-nav a {
+      display: block; padding: 0 1.1rem; height: 64px;
+      line-height: 64px; font-size: 0.88rem; font-weight: 700;
+      color: var(--text); transition: background 0.15s, color 0.15s;
+      border-left: 1px solid var(--border);
+    }
+    .header-nav a:last-child { border-right: 1px solid var(--border); }
+    .header-nav a:hover { background: var(--purple); color: #fff; }
+
+    /* ======== HERO ======== */
+    .hero {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner {
+      max-width: 1100px; margin: 0 auto;
+      padding: 3rem 1.5rem;
+      display: grid; grid-template-columns: 220px 1fr; gap: 3rem;
+      align-items: center;
+    }
+    .hero-photo-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    }
+    .hero-photo {
+      width: 180px; height: 180px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-light), #ddd);
+      border: 4px solid var(--purple);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; overflow: hidden;
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-name-jp {
+      font-size: 1.6rem; font-weight: 900; text-align: center;
+      letter-spacing: 0.05em;
+    }
+    .hero-name-en {
+      font-size: 0.8rem; color: var(--purple); text-align: center;
+      letter-spacing: 0.12em; font-weight: 700;
+    }
+    .hero-text h1 {
+      font-size: 2rem; font-weight: 900; line-height: 1.35;
+      margin-bottom: 1rem; letter-spacing: -0.01em;
+    }
+    .hero-text h1 em {
+      font-style: normal; color: var(--purple);
+      border-bottom: 3px solid var(--purple);
+    }
+    .hero-text p {
+      font-size: 0.95rem; color: var(--muted); line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .hero-tag {
+      background: var(--purple-light); color: var(--purple);
+      border: 1px solid #c4a0f0; border-radius: 3px;
+      font-size: 0.8rem; font-weight: 700; padding: 0.3rem 0.8rem;
+    }
+
+    /* ======== SECTION WRAPPER ======== */
+    .section-wrap {
+      max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem;
+    }
+    .section-heading {
+      display: flex; align-items: center; gap: 0.8rem;
+      margin-bottom: 1.8rem; padding-bottom: 0.8rem;
+      border-bottom: 3px solid var(--purple);
+    }
+    .section-heading h2 {
+      font-size: 1.4rem; font-weight: 900; letter-spacing: 0.02em;
+    }
+    .section-heading .badge {
+      background: var(--purple); color: #fff;
+      font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.6rem;
+      border-radius: 3px; letter-spacing: 0.05em;
+    }
+
+    /* ======== CAREER CARDS ======== */
+    .career-list { display: flex; flex-direction: column; gap: 1px; }
+    .career-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: grid; grid-template-columns: 140px 1fr;
+      overflow: hidden;
+    }
+    .career-card:first-child { border-radius: 8px 8px 0 0; }
+    .career-card:last-child { border-radius: 0 0 8px 8px; margin-top: 0; border-top: none; }
+    .career-card + .career-card { border-top: none; }
+    .career-period {
+      background: var(--purple); color: #fff;
+      padding: 1.2rem 1rem; text-align: center;
+      font-size: 0.8rem; font-weight: 700; line-height: 1.6;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .career-period .years {
+      font-size: 1.6rem; font-weight: 900; line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+    .career-body { padding: 1.2rem 1.5rem; }
+    .career-role {
+      font-size: 1.05rem; font-weight: 900; margin-bottom: 0.2rem;
+    }
+    .career-org {
+      font-size: 0.82rem; color: var(--purple); font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+    .career-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.8; }
+    .career-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
+    .career-tag {
+      font-size: 0.72rem; padding: 0.15rem 0.55rem;
+      border: 1px solid var(--border); border-radius: 3px;
+      color: var(--muted); background: var(--bg);
+    }
+
+    /* ======== EXPERTISE 3-COLUMN ======== */
+    .expertise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .exp-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 8px; overflow: hidden;
+    }
+    .exp-card-head {
+      background: var(--purple); color: #fff;
+      padding: 1rem 1.2rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .exp-card-head .num {
+      font-size: 2rem; font-weight: 900; opacity: 0.35; line-height: 1;
+    }
+    .exp-card-head .title { font-size: 1.1rem; font-weight: 900; }
+    .exp-card-body { padding: 1rem 1.2rem; }
+    .exp-item {
+      display: flex; align-items: flex-start; gap: 0.5rem;
+      font-size: 0.85rem; padding: 0.35rem 0;
+      border-bottom: 1px dashed var(--border);
+      color: var(--text);
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-item::before {
+      content: '▶'; color: var(--purple); font-size: 0.55rem;
+      margin-top: 0.45rem; flex-shrink: 0;
+    }
+
+    /* ======== ACHIEVEMENT NUMBERS ======== */
+    .ach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .ach-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 8px; padding: 1.5rem 1rem; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .ach-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 4px; background: var(--purple);
+    }
+    .ach-num {
+      font-size: 2.2rem; font-weight: 900; color: var(--purple);
+      line-height: 1; margin-bottom: 0.5rem; letter-spacing: -0.02em;
+    }
+    .ach-label { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    /* ======== PROFILE TABLE ======== */
+    .profile-table { width: 100%; border-collapse: collapse; }
+    .profile-table th, .profile-table td {
+      padding: 0.85rem 1.2rem; text-align: left;
+      border: 1px solid var(--border); font-size: 0.9rem;
+    }
+    .profile-table th {
+      background: var(--purple); color: #fff; font-weight: 700;
+      width: 160px; white-space: nowrap;
+    }
+    .profile-table tr:nth-child(even) td { background: var(--purple-light); }
+    .profile-table tr:nth-child(odd) td { background: var(--white); }
+
+    /* ======== FOOTER ======== */
+    .site-footer {
+      background: var(--purple-dark); color: rgba(255,255,255,0.7);
+      margin-top: 4rem;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-logo { color: #fff; font-size: 1.2rem; font-weight: 900; }
+    .footer-copy { font-size: 0.8rem; }
+
+    /* ======== DIVIDER ======== */
+    .page-divider { background: var(--border); height: 1px; margin: 0; }
+
+    @media (max-width: 700px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-tags { justify-content: center; }
+      .expertise-grid, .ach-grid { grid-template-columns: 1fr; }
+      .career-card { grid-template-columns: 80px 1fr; }
+      .career-period .years { font-size: 1.2rem; }
+      .header-nav { display: none; }
+      .footer-inner { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="site-logo">
+      奥田翔平
+      <span class="logo-badge">OFFICIAL</span>
+    </div>
+    <nav class="header-nav">
+      <a href="#about">プロフィール</a>
+      <a href="#career">経歴</a>
+      <a href="#expertise">得意領域</a>
+      <a href="#achievements">実績</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-photo-wrap">
+      <div class="hero-photo">👤</div>
+      <p class="hero-name-jp">奥田 翔平</p>
+      <p class="hero-name-en">SHOHEI OKUDA</p>
+    </div>
+    <div class="hero-text">
+      <h1>
+        <em>営業・事業開発・CVC</em>まで<br>
+        ビジネスを川上から川下まで動かす人
+      </h1>
+      <p>
+        ディップ株式会社に約8年在籍。法人営業として大手企業を担当した後、
+        経営企画・事業開発責任者へ。新規事業の立ち上げ、CVC運営による6社への出資、
+        M&amp;A・PMI、補助金申請まで、ビジネスのあらゆる場面に携わってきました。
+      </p>
+      <div class="hero-tags">
+        <span class="hero-tag">法人営業 3年</span>
+        <span class="hero-tag">経営企画 5年</span>
+        <span class="hero-tag">事業開発</span>
+        <span class="hero-tag">CVC・M&amp;A</span>
+        <span class="hero-tag">補助金申請</span>
+        <span class="hero-tag">TOEIC 735</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page-divider"></div>
+
+<!-- PROFILE -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="section-heading">
+      <h2>プロフィール</h2>
+      <span class="badge">PROFILE</span>
+    </div>
+    <table class="profile-table">
+      <tr>
+        <th>氏名</th>
+        <td>奥田 翔平（おくだ しょうへい）</td>
+      </tr>
+      <tr>
+        <th>生年月日</th>
+        <td>1993年9月10日</td>
+      </tr>
+      <tr>
+        <th>出身</th>
+        <td>愛知県</td>
+      </tr>
+      <tr>
+        <th>在住</th>
+        <td>東京都豊島区</td>
+      </tr>
+      <tr>
+        <th>学歴</th>
+        <td>学習院大学 経済学部 経営学科（2013年4月〜2017年3月）</td>
+      </tr>
+      <tr>
+        <th>職歴</th>
+        <td>ディップ株式会社（2017年4月〜 約8年）</td>
+      </tr>
+      <tr>
+        <th>資格</th>
+        <td>普通自動車免許 ／ TOEIC 735点</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<div class="page-divider"></div>
+
+<!-- CAREER -->
+<section id="career">
+  <div class="section-wrap">
+    <div class="section-heading">
+      <h2>経歴</h2>
+      <span class="badge">CAREER</span>
+    </div>
+    <div class="career-list">
+
+      <div class="career-card">
+        <div class="career-period">
+          <span class="years">3年</span>
+          2017–2020
+        </div>
+        <div class="career-body">
+          <p class="career-role">法人営業</p>
+          <p class="career-org">ディップ株式会社</p>
+          <p class="career-desc">
+            名刺・販促物営業では NTT東日本・ユニチャーム・三井化学・三井不動産など大手企業を常時10社担当。
+            求人広告（バイトル / バイトルNEXT / はたらこねっと）では飲食・IT・物流の中小〜大手企業を20社担当し、
+            テレアポ〜商談〜受注後フォローまで一気通貫で経験。
+          </p>
+          <div class="career-tags">
+            <span class="career-tag">テレアポ</span>
+            <span class="career-tag">法人営業</span>
+            <span class="career-tag">大手担当</span>
+            <span class="career-tag">求人広告</span>
+            <span class="career-tag">飛び込み</span>
+            <span class="career-tag">展示会</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="career-card">
+        <div class="career-period">
+          <span class="years">5年</span>
+          2020–現在
+        </div>
+        <div class="career-body">
+          <p class="career-role">経営企画 / 事業開発責任者 / CVC</p>
+          <p class="career-org">ディップ株式会社</p>
+          <p class="career-desc">
+            取締役秘書・経営会議運営・中期経営計画の策定を担当後、事業開発責任者として複数新規事業を主導。
+            スポーツチームスポンサー事業では1年でスポンサー企業数百社・売上を数千万→数億円に拡大。
+            CVC運営でHRテック・不動産テック・再生可能エネルギー・飲食DX等6社へ出資、M&amp;A Exitも経験。
+            副業でのプロダクト開発（Figma・要件定義・エンジニア連携）実績もあり。
+          </p>
+          <div class="career-tags">
+            <span class="career-tag">経営企画</span>
+            <span class="career-tag">事業開発</span>
+            <span class="career-tag">CVC</span>
+            <span class="career-tag">M&amp;A・PMI</span>
+            <span class="career-tag">取締役秘書</span>
+            <span class="career-tag">組織マネジメント</span>
+            <span class="career-tag">補助金申請</span>
+            <span class="career-tag">Figma</span>
+            <span class="career-tag">Notion</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="page-divider"></div>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="section-wrap">
+    <div class="section-heading">
+      <h2>得意領域</h2>
+      <span class="badge">EXPERTISE</span>
+    </div>
+    <div class="expertise-grid">
+
+      <div class="exp-card">
+        <div class="exp-card-head">
+          <span class="num">01</span>
+          <span class="title">営業</span>
+        </div>
+        <div class="exp-card-body">
+          <div class="exp-item">リード獲得（テレアポ・飛び込み・展示会）</div>
+          <div class="exp-item">商談・受注後フォロー</div>
+          <div class="exp-item">営業プロセス構築</div>
+          <div class="exp-item">チャネル別戦略設計</div>
+          <div class="exp-item">組織マネジメント・インセンティブ設計</div>
+          <div class="exp-item">代理店・事業パートナーシップ開拓</div>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-card-head">
+          <span class="num">02</span>
+          <span class="title">事業開発</span>
+        </div>
+        <div class="exp-card-body">
+          <div class="exp-item">市場調査・顧客ヒアリング・専門家インタビュー</div>
+          <div class="exp-item">ビジネスモデル検討・事業計画作成</div>
+          <div class="exp-item">要件定義書・仕様書・ワイヤー作成</div>
+          <div class="exp-item">Figma / Notion / miro 活用</div>
+          <div class="exp-item">デザイナー・エンジニアとのコミュニケーション</div>
+          <div class="exp-item">PoCから事業モデル構築まで一気通貫</div>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-card-head">
+          <span class="num">03</span>
+          <span class="title">ファイナンス</span>
+        </div>
+        <div class="exp-card-body">
+          <div class="exp-item">CVCソーシング・投資検討・DD</div>
+          <div class="exp-item">簡易バリュエーション・財務分析</div>
+          <div class="exp-item">投資契約・株主間契約交渉</div>
+          <div class="exp-item">M&amp;A・PMI（事業拡大・コーポレート整理）</div>
+          <div class="exp-item">出資後支援・Exit交渉</div>
+          <div class="exp-item">補助金申請代行・採択実績あり</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="page-divider"></div>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-wrap">
+    <div class="section-heading">
+      <h2>主な実績</h2>
+      <span class="badge">ACHIEVEMENTS</span>
+    </div>
+    <div class="ach-grid">
+      <div class="ach-card">
+        <p class="ach-num">数百社</p>
+        <p class="ach-label">スポーツチームスポンサー<br>1年で獲得（事業責任者として）</p>
+      </div>
+      <div class="ach-card">
+        <p class="ach-num">数千万<br>→数億円</p>
+        <p class="ach-label">スポンサー事業売上<br>約1年で拡大</p>
+      </div>
+      <div class="ach-card">
+        <p class="ach-num">6社</p>
+        <p class="ach-label">CVC出資実績<br>HRテック・飲食DX・再エネ 等</p>
+      </div>
+      <div class="ach-card">
+        <p class="ach-num">200施設</p>
+        <p class="ach-label">保育園向け予約システム<br>導入施設数</p>
+      </div>
+      <div class="ach-card">
+        <p class="ach-num">数百店舗</p>
+        <p class="ach-label">飲食DX事業（SNS予約連携）<br>導入店舗数</p>
+      </div>
+      <div class="ach-card">
+        <p class="ach-num">M&amp;A<br>Exit</p>
+        <p class="ach-label">HRテック企業への投資から<br>M&amp;A Exitまで経験</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-logo">奥田翔平 OFFICIAL</p>
+    <p class="footer-copy">© 2026 Shohei Okuda. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
